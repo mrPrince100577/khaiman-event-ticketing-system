@@ -9,7 +9,8 @@ public enum AuthenticationErrorCode implements ErrorCode {
     ACCOUNT_BANNED(HttpStatus.FORBIDDEN.value(),"Your account is banned by the system, please go to recover account to access this account" , HttpStatus.FORBIDDEN),
     ACCOUNT_INACTIVE(HttpStatus.FORBIDDEN.value(), "Your account isn't activate yet" , HttpStatus.FORBIDDEN),
     INVALID_TOKEN(HttpStatus.UNAUTHORIZED.value(), "Your session is no longer valid! Please login again!", HttpStatus.UNAUTHORIZED),
-    ACCESS_DENIED(HttpStatus.FORBIDDEN.value(), "You don't have permission to access this resource", HttpStatus.FORBIDDEN);
+    ACCESS_DENIED(HttpStatus.FORBIDDEN.value(), "You don't have permission to access this resource", HttpStatus.FORBIDDEN),
+    PROFILE_REQUIRED(HttpStatus.FORBIDDEN.value(), "Please complete your profile first", HttpStatus.FORBIDDEN);
 
     private final int code;
     private final String message;

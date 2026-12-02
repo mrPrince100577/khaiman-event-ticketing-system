@@ -48,7 +48,7 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins}")
     private List<String> allowedOrigins;
 
-    static final String[] WHITE_LIST = {
+    private static final String[] WHITE_LIST = {
             "/swagger-ui.html",
             "/swagger-ui/**",
             "/v3/api-docs/**",
@@ -57,6 +57,12 @@ public class SecurityConfig {
             "/api/v1/auth/register",
             "/api/v1/auth/login",
             "/api/v1/auth/refresh"
+    };
+
+    private static final String[] ONBOARDING_LIST = {
+            "/api/v1/auth/logout",
+            "/api/v1/users/me",
+            "/api/v1/users/me/profile"
     };
 
     private static final String[] GET_WHITELIST = {};
@@ -69,12 +75,12 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(WHITE_LIST).permitAll()
                         .requestMatchers(HttpMethod.GET, GET_WHITELIST).permitAll()
-                        .anyRequest().authenticated())
+                        .requestMatchers(ONBOARDING_LIST).authenticated()
+                        .anyRequest().hasAuthority(JwtConstant.ACCOUNT_ACTIVE))
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwtConfigurer -> jwtConfigurer.jwtAuthenticationConverter(jwtAuthenticationConverter))
                         .authenticationEntryPoint(jwtAuthenticationEntryPoint)   // 401

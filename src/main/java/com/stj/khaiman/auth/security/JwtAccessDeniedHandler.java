@@ -12,6 +12,9 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
+import com.stj.khaiman.auth.constants.JwtConstant;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.io.IOException;
 
@@ -26,9 +29,12 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response,
                        AccessDeniedException accessDeniedException) throws IOException {
-        log.warn("Access denied: {}, path={}", accessDeniedException.getMessage(), request.getRequestURI());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        ErrorCode errorCode = isProfileIncomplete(authentication)
+                ? AuthenticationErrorCode.PROFILE_REQUIRED
+                : AuthenticationErrorCode.ACCESS_DENIED;
 
-        ErrorCode errorCode = AuthenticationErrorCode.ACCESS_DENIED;
+        log.warn("Access denied ({}): {}, path={}", errorCode, accessDeniedException.getMessage(), request.getRequestURI());
         ErrorResponse body = ErrorResponse.builder()
                 .code(errorCode.getCode())
                 .message(errorCode.getMessage())
@@ -41,5 +47,13 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding("UTF-8");
         objectMapper.writeValue(response.getOutputStream(), body);
+    }
+
+    private boolean isProfileIncomplete(Authentication authentication) {
+        if (authentication == null) {
+            return false;
+        }
+        return authentication.getAuthorities().stream()
+                .noneMatch(authority -> JwtConstant.ACCOUNT_ACTIVE.equals(authority.getAuthority()));
     }
 }

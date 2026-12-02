@@ -24,10 +24,10 @@ import com.stj.khaiman.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.UUID;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
@@ -64,7 +64,7 @@ public class AuthenticationService {
 
         UserEntity user = userMapper.toUserEntity(request);
         user.setPassword(passwordEncoder.encode(request.password()));
-        user.setUserStatus(UserStatus.ACTIVE);
+        user.setUserStatus(UserStatus.INACTIVE);
         user.addRole(customerRole);
 
         return userMapper.toRegisterResponse(userRepository.save(user));
@@ -122,19 +122,21 @@ public class AuthenticationService {
         if (user.getUserStatus() == UserStatus.BANNED) {
             throw new AppException(AuthenticationErrorCode.ACCOUNT_BANNED);
         }
-        if (user.getUserStatus() == UserStatus.INACTIVE) {
-            throw new AppException(AuthenticationErrorCode.ACCOUNT_INACTIVE);
-        }
 
         //keep the session id of the current login session
         return issueTokens(user, jwt.getClaimAsString(JwtConstant.SESSION_ID));
     }
 
     private LoginResponse issueTokens(UserEntity user, String sessionId) {
-        List<String> authorities = user.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .toList();
-        List<String> roleNames = user.getRoleNames();
+
+        List<String> authorities = new ArrayList<>();
+        List<String> roleNames = List.of();
+
+        if (user.getUserStatus() == UserStatus.ACTIVE) {
+            user.getAuthorities().forEach(a -> authorities.add(a.getAuthority()));
+            authorities.add(JwtConstant.ACCOUNT_ACTIVE);
+            roleNames = user.getRoleNames();
+        }
 
         String accessToken = jwtService.generateAccessToken(user.getId(), roleNames, authorities, sessionId);
         IssuedToken issuedToken = jwtService.generateRefreshToken(user.getId(), sessionId);

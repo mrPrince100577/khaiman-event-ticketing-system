@@ -20,4 +20,14 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, Long> 
 """
     )
     List<UserProfile> findByUserIds(@Param("userIds")Collection<Long> userIds);
+
+    @Query(
+            """
+        SELECT p
+        FROM UserProfile p
+        WHERE p.user.id = :userId
+"""
+    )
+    UserProfile findByUserId(@Param("userId")Long userId);
+
 }

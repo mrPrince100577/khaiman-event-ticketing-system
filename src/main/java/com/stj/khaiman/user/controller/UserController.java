@@ -44,4 +44,5 @@ public class UserController {
     public ResponseEntity<ApiResponse<List<OptionResponse>>> getAllUserStatuses() {
         return ResponseEntity.ok(ApiResponse.success("Get user statuses success", userService.getAllUserStatuses()));
     }
+
 }

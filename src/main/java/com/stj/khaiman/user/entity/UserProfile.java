@@ -4,6 +4,7 @@ import com.stj.khaiman.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Past;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDate;
 

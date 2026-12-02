@@ -4,6 +4,7 @@ import com.stj.khaiman.common.entity.BaseEntity;
 import com.stj.khaiman.user.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -80,6 +81,6 @@ public class UserEntity extends BaseEntity implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return this.userStatus == UserStatus.ACTIVE;
+        return true;
     }
 }

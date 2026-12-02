@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface UserProfileRepository extends JpaRepository<UserProfile, Long> {
@@ -20,4 +21,14 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, Long> 
 """
     )
     List<UserProfile> findByUserIds(@Param("userIds")Collection<Long> userIds);
+
+    @Query(
+            """
+        SELECT p
+        FROM UserProfile p
+        WHERE p.user.id = :userId
+"""
+    )
+    UserProfile findByUserId(@Param("userId")Long userId);
+
 }

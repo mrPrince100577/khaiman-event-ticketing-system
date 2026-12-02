@@ -4,6 +4,7 @@ import com.stj.khaiman.common.entity.BaseEntity;
 import com.stj.khaiman.event.entity.EventSessionEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 @Getter
 @Setter

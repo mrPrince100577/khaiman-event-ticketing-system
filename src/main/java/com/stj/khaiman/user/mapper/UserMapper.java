@@ -13,5 +13,6 @@ public interface UserMapper {
     @Mapping(target = "password", ignore = true)
     UserEntity toUserEntity(RegisterRequest registerRequest);
 
+    @Mapping(target = "status", source = "userStatus")
     RegisterResponse toRegisterResponse(UserEntity user);
 }

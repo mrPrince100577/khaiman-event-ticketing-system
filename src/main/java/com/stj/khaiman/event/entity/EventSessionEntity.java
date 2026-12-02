@@ -6,6 +6,7 @@ import com.stj.khaiman.ticket.entity.TicketTierSessionEntity;
 import com.stj.khaiman.ticket.entity.ZoneInventoryEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.time.Instant;
 import java.util.Set;
@@ -40,4 +41,8 @@ public class EventSessionEntity extends BaseEntity {
 
     @OneToMany(mappedBy = "eventSession")
     private Set<TicketTierSessionEntity> ticketTierSessions;
+
+    @Column(name = "is_delete", nullable = false)
+    @Builder.Default
+    private Boolean isDelete = false;
 }

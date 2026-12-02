@@ -9,5 +9,6 @@ public final class JwtConstant {
     public static final String AUTHORITIES = "authorities";
     public static final String ROLES = "roles";
     public static final String SESSION_ID = "sid";
+    public static final String ACCOUNT_ACTIVE = "ACCOUNT_ACTIVE";
 
 }

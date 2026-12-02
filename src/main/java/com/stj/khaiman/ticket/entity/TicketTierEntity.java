@@ -3,6 +3,7 @@ package com.stj.khaiman.ticket.entity;
 import com.stj.khaiman.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 import java.time.Instant;

@@ -2,9 +2,11 @@ package com.stj.khaiman.ticket.entity;
 
 import com.stj.khaiman.common.entity.BaseEntity;
 import com.stj.khaiman.event.entity.EventEntity;
+import com.stj.khaiman.event.entity.EventSessionEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.util.Set;
 
@@ -26,7 +28,6 @@ public class ZoneEntity extends BaseEntity {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
     private String description;
 
     @Column(nullable = false)
@@ -38,4 +39,5 @@ public class ZoneEntity extends BaseEntity {
 
     @OneToMany(mappedBy = "zone")
     private Set<ZoneInventoryEntity> zoneInventoryEntities;
+
 }

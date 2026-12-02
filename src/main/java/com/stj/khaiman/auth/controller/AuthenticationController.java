@@ -9,6 +9,7 @@ import com.stj.khaiman.auth.service.AuthenticationService;
 import com.stj.khaiman.common.dto.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -26,7 +27,7 @@ public class AuthenticationController {
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<RegisterResponse>> register(@RequestBody @Valid RegisterRequest request){
         RegisterResponse response = authenticationService.register(request);
-        return ResponseEntity.ok(ApiResponse.success("Register success", response));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Register success", response));
     }
 
     @PostMapping("/login")

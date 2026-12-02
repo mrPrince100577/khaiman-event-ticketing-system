@@ -7,6 +7,7 @@ import com.stj.khaiman.ticket.entity.ZoneEntity;
 import com.stj.khaiman.user.entity.CompanyEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.util.Set;
 
@@ -49,10 +50,17 @@ public class EventEntity extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private EventStatus status;
 
+    @Column(name = "is_delete", nullable = false)
+    @Builder.Default
+    private Boolean isDelete = false;
+
     @OneToMany(mappedBy = "event")
     private Set<EventSessionEntity> sessionEntitySet;
 
     @OneToMany(mappedBy = "event")
     private Set<ZoneEntity> zoneEntitySet;
+
+    @OneToMany(mappedBy = "event")
+    private Set<EventHistoryLog> eventHistoryLogs;
 
 }

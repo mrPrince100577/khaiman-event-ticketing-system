@@ -2,9 +2,7 @@ package com.stj.khaiman.ticket.entity;
 
 import com.stj.khaiman.common.entity.BaseEntity;
 import com.stj.khaiman.event.entity.EventEntity;
-import com.stj.khaiman.event.entity.EventSessionEntity;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Positive;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 

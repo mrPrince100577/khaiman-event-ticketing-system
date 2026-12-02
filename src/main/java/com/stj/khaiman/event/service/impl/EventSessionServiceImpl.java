@@ -16,7 +16,6 @@ import com.stj.khaiman.event.service.EventSessionService;
 import com.stj.khaiman.ticket.entity.ZoneEntity;
 import com.stj.khaiman.ticket.repository.ZoneRepository;
 import com.stj.khaiman.ticket.service.ZoneInventoryService;
-import com.stj.khaiman.ticket.service.ZoneService;
 import com.stj.khaiman.user.entity.UserEntity;
 import com.stj.khaiman.user.exception.UserErrorCode;
 import com.stj.khaiman.user.repository.UserRepository;

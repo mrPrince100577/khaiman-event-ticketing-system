@@ -10,6 +10,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    show-sql: true
 
 jwt:
   secret-key: ${JWT_SECRET_KEY}
@@ -21,3 +22,8 @@ logging:
 app:
   cors:
     allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+  # Tài khoản ORGANIZER để test, xem DevOrganizerAccountInitializer
+  dev-organizer:
+    username: ${ORGANIZER_USERNAME:}
+    email: ${ORGANIZER_EMAIL:}
+    password: ${ORGANIZER_PASSWORD:}
